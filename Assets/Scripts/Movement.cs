@@ -19,6 +19,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         Debug.Log(movementplayer); 
-        if (movementplayer.x<-0.5) player.AddForceX(100);
+        if (movementplayer.x<-0.5) player.AddForceX(-1000 * Time.deltaTime);
+        if (movementplayer.x>0.5) player.AddForceX(1000 * Time.deltaTime);
     }
 }
