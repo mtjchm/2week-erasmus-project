@@ -39,7 +39,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         Debug.Log(movementplayer);
-        if (player.linearVelocityX <= MaxSpeed)
+        if (Mathf.Abs(player.linearVelocityX) <= MaxSpeed)
         {
             if (movementplayer.x < -0.5f) player.AddForceX(-Acceleration * Time.deltaTime);
             if (movementplayer.x > 0.5f) player.AddForceX(Acceleration * Time.deltaTime);

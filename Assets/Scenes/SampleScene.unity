@@ -542,7 +542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   player: {fileID: 636310914}
   Acceleration: 1000
-  MaxSpeed: 1000
+  MaxSpeed: 10
   JumpForce: 10
   grounded: 0
   DashSpeed: 15
