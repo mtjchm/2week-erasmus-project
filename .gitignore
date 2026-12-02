@@ -113,3 +113,4 @@ InitTestScene*.unity*
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 .vsconfig
+.idea/.idea.My project (1)/.idea/indexLayout.xml
