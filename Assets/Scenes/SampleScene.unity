@@ -634,9 +634,9 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1095576436}
+      - m_Target: {fileID: 1095576437}
         m_TargetAssemblyTypeName: Movement, Assembly-CSharp
-        m_MethodName: 
+        m_MethodName: HandleMovement
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -744,6 +744,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a7955598-35d4-4ab4-8c4c-199b42d7b99b
+    m_ActionName: 'Player/Dash[/Keyboard/e]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player

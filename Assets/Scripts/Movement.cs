@@ -51,6 +51,8 @@ public class Movement : MonoBehaviour
         Collider2D col = colliders[1];
         Debug.Log(col.Overlap(colliders));
         Grounded = col.Overlap(colliders) > 0;
+        if (Grounded && !IsDashing)
+            CanDash = true;
     }
     public void HandleJump(InputAction.CallbackContext callbackContext)
     {
