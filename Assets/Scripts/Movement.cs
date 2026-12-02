@@ -28,7 +28,6 @@ public class Movement : MonoBehaviour
     private bool IsDashing = false;
     private int FacingDirection = 1;
     private bool WasGrounded = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
@@ -42,16 +41,16 @@ public class Movement : MonoBehaviour
         Debug.Log(movementplayer);
         if (player.linearVelocityX <= MaxSpeed)
         {
-            if (movementplayer.x < -0.5) player.AddForceX(-Acceleration * Time.deltaTime);
-            if (movementplayer.x > 0.5) player.AddForceX(Acceleration * Time.deltaTime);
+            if (movementplayer.x < -0.5f) player.AddForceX(-Acceleration * Time.deltaTime);
+            if (movementplayer.x > 0.5f) player.AddForceX(Acceleration * Time.deltaTime);
+            if (movementplayer.x < -0.5f) FacingDirection = -1;
+            if (movementplayer.x > 0.5f) FacingDirection = 1;
         }
         List<Collider2D> colliders = new List<Collider2D>();
         player.GetAttachedColliders(colliders);
         Collider2D col = colliders[1];
         Debug.Log(col.Overlap(colliders));
         Grounded = col.Overlap(colliders) > 0;
-
-        //player.linearVelocityX =  Mathf.Clamp(player.linearVelocityX, -MaxSpeed, MaxSpeed);
     }
     public void HandleJump(InputAction.CallbackContext callbackContext)
     {
@@ -69,6 +68,18 @@ public class Movement : MonoBehaviour
         IsDashing = true;
         CanDash = false;
 
+        List<Collider2D> colliders = new
+        List<Collider2D>();
+        player.GetAttachedColliders(colliders);
+        Collider2D col = colliders[1];
+        Debug.Log(col.Overlap(colliders));
+        Grounded = col.Overlap(colliders) > 0;
+
+        if (Grounded && !WasGrounded)
+        {
+           CanDash = true;
+        }
+           WasGrounded = Grounded;
         float OriginalGravity = player.gravityScale;
         player.gravityScale = 0f;
         player.linearVelocity = new Vector2(FacingDirection * DashSpeed, 0f);
