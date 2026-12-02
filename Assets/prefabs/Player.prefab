@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3744787700070389390}
   - component: {fileID: 6620922729518091963}
   - component: {fileID: 7832466730021760934}
+  - component: {fileID: 1054967218580427359}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -213,3 +214,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.01}
   m_EdgeRadius: 0
+--- !u!114 &1054967218580427359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6820713751814603911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cbd34e8ab706318ea07543ae196b069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColliderUpdate
