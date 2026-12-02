@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.Controls;
-
+using System.Collections;
 public class Movement : MonoBehaviour
 {
     [SerializeField]
@@ -21,6 +21,13 @@ public class Movement : MonoBehaviour
     }
 
     public bool grounded;
+    [Header("Dash Settings")]
+    public float DashSpeed = 15f;
+    public float DashDuration = 0.15f;
+    private bool CanDash = true;
+    private bool IsDashing = false;
+    private int FacingDirection = 1;
+    private bool WasGrounded = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -30,7 +37,6 @@ public class Movement : MonoBehaviour
     {
         movementplayer = callbackContext.ReadValue<Vector2>();
     }
-    // Update is called once per frame
     void Update()
     {
         Debug.Log(movementplayer);
@@ -49,7 +55,25 @@ public class Movement : MonoBehaviour
     }
     public void HandleJump(InputAction.CallbackContext callbackContext)
     {
-        if (callbackContext.performed && Grounded) player.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
-        
+        if (callbackContext.performed && Grounded && !IsDashing) player.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
+    }
+    public void HandleDash(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.performed && CanDash && !IsDashing)
+        {
+            StartCoroutine(Dash());
+        }
+    }
+    private IEnumerator Dash()
+        {
+        IsDashing = true;
+        CanDash = false;
+
+        float OriginalGravity = player.gravityScale;
+        player.gravityScale = 0f;
+        player.linearVelocity = new Vector2(FacingDirection * DashSpeed, 0f);
+        yield return new WaitForSeconds(DashDuration);
+        player.gravityScale = OriginalGravity;
+        IsDashing = false;
     }
 }
