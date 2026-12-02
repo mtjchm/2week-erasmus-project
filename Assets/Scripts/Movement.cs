@@ -89,5 +89,7 @@ public class Movement : MonoBehaviour
         player.gravityScale = OriginalGravity;
         IsDashing = false;
         player.linearVelocity = OriginalVelocity;
-    }
+   }
+        
+
 }
