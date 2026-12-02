@@ -58,7 +58,7 @@ public class Movement : MonoBehaviour
     }
     public void HandleDash(InputAction.CallbackContext callbackContext)
     {
-        if (callbackContext.performed && CanDash && !IsDashing)
+        if (callbackContext.started && CanDash && !IsDashing)
         {
             StartCoroutine(Dash());
         }
@@ -67,24 +67,25 @@ public class Movement : MonoBehaviour
         {
         IsDashing = true;
         CanDash = false;
-
-        List<Collider2D> colliders = new
-        List<Collider2D>();
+        
+        List<Collider2D> colliders = new List<Collider2D>();
         player.GetAttachedColliders(colliders);
         Collider2D col = colliders[1];
         Debug.Log(col.Overlap(colliders));
         Grounded = col.Overlap(colliders) > 0;
-
+        
         if (Grounded && !WasGrounded)
         {
            CanDash = true;
         }
            WasGrounded = Grounded;
+        Vector2 OriginalVelocity = player.linearVelocity;
         float OriginalGravity = player.gravityScale;
         player.gravityScale = 0f;
         player.linearVelocity = new Vector2(FacingDirection * DashSpeed, 0f);
         yield return new WaitForSeconds(DashDuration);
         player.gravityScale = OriginalGravity;
         IsDashing = false;
+        player.linearVelocity = OriginalVelocity;
     }
 }
