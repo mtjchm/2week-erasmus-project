@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.Controls;
 using System.Collections;
-using DG.Tweening;
+using System;
 public class Movement : MonoBehaviour
 {
     [SerializeField]
@@ -89,5 +89,9 @@ public class Movement : MonoBehaviour
         IsDashing = false;
         player.linearVelocity = OriginalVelocity;
    }
-       
+
+    internal void Die()
+    {
+        throw new NotImplementedException();
     }
+}
