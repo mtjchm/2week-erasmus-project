@@ -97,17 +97,17 @@ public class Movement : MonoBehaviour
         public void Die()
     {
         if (IsDead) return;
-        IsDead = true;  
+        IsDead = true;
         player.linearVelocity = Vector2.zero;
         player.gravityScale = OriginalGravity;
         player.position = SpawnPosition;
 
         CanDash = true;
         IsDashing = false;
-        
+
         WasGrounded = false;
         Grounded = false;
-        
-        IsDead= false;
+
+        IsDead = false;
     }
 }
