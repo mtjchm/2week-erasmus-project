@@ -5,7 +5,11 @@ using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.Controls;
 using System.Collections;
+<<<<<<< Updated upstream
 using System;
+=======
+using JetBrains.Annotations;
+>>>>>>> Stashed changes
 public class Movement : MonoBehaviour
 {
     [SerializeField]
@@ -29,7 +33,7 @@ public class Movement : MonoBehaviour
     private bool IsDashing = false;
     private int FacingDirection = 1;
     private bool WasGrounded = false;
-  
+    
     public void HandleMovement(InputAction.CallbackContext callbackContext)
     {
         movementplayer = callbackContext.ReadValue<Vector2>();
@@ -88,10 +92,16 @@ public class Movement : MonoBehaviour
         player.gravityScale = OriginalGravity;
         IsDashing = false;
         player.linearVelocity = OriginalVelocity;
+<<<<<<< Updated upstream
    }
 
     internal void Die()
     {
         throw new NotImplementedException();
     }
+=======
+       
+    }
+       
+>>>>>>> Stashed changes
 }
