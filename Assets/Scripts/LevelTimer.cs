@@ -25,21 +25,16 @@ public class LevelTimer : MonoBehaviour
             TimerFinished = true;
 
             UpdateTimerDisplay();
-<<<<<<< Updated upstream
+
             PlayerMovement.Die();
-=======
->>>>>>> Stashed changes
                 return;
         }
         UpdateTimerDisplay();
         
         void UpdateTimerDisplay()
         {
-<<<<<<< Updated upstream
-            int Minutes = Mathf.FloorToInt(TimeRemaining / 60f);
-=======
-            int Minutes = Mathf.FloorToInt(TimeRemaining / 60f );
->>>>>>> Stashed changes
+
+            int Minutes = Mathf.FloorToInt(TimeRemaining / 60f);     
             int Seconds = Mathf.FloorToInt(TimeRemaining % 60f);
             TimerText.text = string.Format("{0:00}:{1:00}",Minutes,Seconds);
         }
