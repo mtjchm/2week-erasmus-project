@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.Controls;
 using System.Collections;
+using DG.Tweening;
 public class Movement : MonoBehaviour
 {
     [SerializeField]
@@ -82,6 +83,7 @@ public class Movement : MonoBehaviour
         float OriginalGravity = player.gravityScale;
         player.gravityScale = 0f;
         player.linearVelocity = new Vector2(FacingDirection * DashSpeed, 0f);
+        //player.transform.DOScaleY(1.5f, 0.05f);
         yield return new WaitForSeconds(DashDuration);
         player.gravityScale = OriginalGravity;
         IsDashing = false;
