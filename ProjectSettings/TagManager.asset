@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - SolidFromTop
+  - kill
   layers:
   - Default
   - TransparentFX

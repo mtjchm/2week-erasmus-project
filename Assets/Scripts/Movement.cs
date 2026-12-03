@@ -28,14 +28,7 @@ public class Movement : MonoBehaviour
     private bool IsDashing = false;
     private int FacingDirection = 1;
     private bool WasGrounded = false;
-
-    private Vector2 SpawnPosition;
-    private bool IsDead = false;
-    private float OriginalGravity;
-    void Start()
-    {
-        if (IsDead) return; 
-    }
+  
     public void HandleMovement(InputAction.CallbackContext callbackContext)
     {
         movementplayer = callbackContext.ReadValue<Vector2>();
@@ -60,11 +53,11 @@ public class Movement : MonoBehaviour
     }
     public void HandleJump(InputAction.CallbackContext callbackContext)
     {
-        if (callbackContext.performed && Grounded && !IsDashing && !IsDead) player.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
+        if (callbackContext.performed && Grounded && !IsDashing) player.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
     }
     public void HandleDash(InputAction.CallbackContext callbackContext)
     {
-        if (callbackContext.started && CanDash && !IsDashing && !IsDead)
+        if (callbackContext.started && CanDash && !IsDashing)
         {
             StartCoroutine(Dash());
         }
@@ -94,20 +87,5 @@ public class Movement : MonoBehaviour
         IsDashing = false;
         player.linearVelocity = OriginalVelocity;
    }
-        public void Die()
-    {
-        if (IsDead) return;
-        IsDead = true;
-        player.linearVelocity = Vector2.zero;
-        player.gravityScale = OriginalGravity;
-        player.position = SpawnPosition;
-
-        CanDash = true;
-        IsDashing = false;
-
-        WasGrounded = false;
-        Grounded = false;
-
-        IsDead = false;
+       
     }
-}
