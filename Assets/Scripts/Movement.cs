@@ -13,9 +13,9 @@ public class Movement : MonoBehaviour
     [SerializeField]
     private Rigidbody2D player;
     private Vector2 movementplayer = Vector2.zero;
-    public float Acceleration = 1000;
-    public float MaxSpeed = 1000;
-    public float JumpForce = 5;
+    public float Acceleration = 2500;
+    public float MaxSpeed = 7;
+    public float JumpForce = 25;
 
     public bool Grounded
     {
@@ -31,7 +31,9 @@ public class Movement : MonoBehaviour
     private bool IsDashing = false;
     private int FacingDirection = 1;
     private bool WasGrounded = false;
-    
+    [SerializeField]
+    private float WallJumpStrength = 10;
+  
     public void HandleMovement(InputAction.CallbackContext callbackContext)
     {
         movementplayer = callbackContext.ReadValue<Vector2>();
@@ -84,7 +86,14 @@ public class Movement : MonoBehaviour
         Vector2 OriginalVelocity = player.linearVelocity;
         float OriginalGravity = player.gravityScale;
         player.gravityScale = 0f;
-        player.linearVelocity = new Vector2(FacingDirection * DashSpeed, 0f);
+        if (Mathf.Abs(movementplayer.x) > 0.1 || Mathf.Abs(movementplayer.y) > 0.1)
+        {
+            player.linearVelocity = new Vector2(movementplayer.x * DashSpeed, movementplayer.y * DashSpeed);
+        }
+        else
+        {
+            player.linearVelocity = new Vector2(FacingDirection * DashSpeed, 0f);
+        }
         //player.transform.DOScaleY(1.5f, 0.05f);
         yield return new WaitForSeconds(DashDuration);
         player.gravityScale = OriginalGravity;
@@ -98,4 +107,4 @@ public class Movement : MonoBehaviour
     }
 
        
-    }      
+    }
