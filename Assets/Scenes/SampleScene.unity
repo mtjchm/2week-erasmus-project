@@ -1314,10 +1314,6 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3744787700070389390, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
-      propertyPath: m_LinearDamping
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 5500296116192113775, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
       propertyPath: m_LocalPosition.x
       value: -369.81
@@ -1374,10 +1370,6 @@ PrefabInstance:
       propertyPath: GameManager
       value: 
       objectReference: {fileID: 650680441}
-    - target: {fileID: 7805775467884688685, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
-      propertyPath: WallJumpStrength
-      value: 12
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8210041887918682736, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
