@@ -6,6 +6,12 @@ using UnityEngine.InputSystem;
 
 public class PlayerScript : MonoBehaviour
 {
+    [Header("Animation")]
+    public Animator playerAnimator;
+    public SpriteRenderer playerSpriteRenderer;
+
+    private bool falling;
+
     [Header("Attack")]
     [SerializeField]
     private float AttackDuration = 1;
@@ -45,6 +51,18 @@ public class PlayerScript : MonoBehaviour
 
     private float CurrWallJumpStrength;
     private bool CanWallJump = false;
+
+    private ContactPoint2D[] contacts = new ContactPoint2D[8];
+
+    private bool CheckGrounded()
+    {
+        int n = player.GetContacts(contacts);
+        for (int i = 0; i < n; i++)
+            if (contacts[i].normal.y > 0.5f) return true;   // něco pevného pod nohama
+        return false;
+    }
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -66,19 +84,39 @@ public class PlayerScript : MonoBehaviour
     {
         if (Mathf.Abs(player.linearVelocityX) <= MaxSpeed && !won)
         {
-            if (movementplayer.x < -0.5f) player.AddForceX(-Acceleration * Time.deltaTime);
-            if (movementplayer.x > 0.5f) player.AddForceX(Acceleration * Time.deltaTime);
+            if (movementplayer.x < -0.5f)
+            {
+                player.AddForceX(-Acceleration * Time.deltaTime);
+                playerSpriteRenderer.flipX = false;
+            }
+            if (movementplayer.x > 0.5f)
+            {
+                player.AddForceX(Acceleration * Time.deltaTime);
+                playerSpriteRenderer.flipX = true;
+            }
             if (movementplayer.x < -0.5f) FacingDirection = -1;
             if (movementplayer.x > 0.5f) FacingDirection = 1;
+
+            playerAnimator.SetFloat("Speed", Mathf.Abs(player.linearVelocityX));
+
         }
-        List<Collider2D> colliders = new List<Collider2D>();
-        player.GetAttachedColliders(colliders);
-        Collider2D col = colliders[1];
-        Grounded = col.Overlap(colliders) > 0;
+
+        Grounded = CheckGrounded();
         if (Grounded && !IsDashing)
             CanDash = true;
         if (Grounded) CurrWallJumpStrength = WallJumpStrength;
+
+        //Jump Animation
+        float vy = IsDashing ? 0 : player.linearVelocityY;
+        if (vy < -0.1f) falling = true;
+        if (falling && Grounded && !IsDashing && Mathf.Abs(vy) < 0.1f)
+        {
+            falling = false;
+            StartCoroutine(Squish()); 
+        }
+        playerAnimator.SetFloat("isJump", vy);
     }
+    
     public void HandleJump(InputAction.CallbackContext callbackContext)
     {
         if (callbackContext.performed && Grounded && !IsDashing && !won) player.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
@@ -99,6 +137,7 @@ public class PlayerScript : MonoBehaviour
         {
         IsDashing = true;
         CanDash = false;
+        playerAnimator.SetBool("isDash", true);
 
         List<Collider2D> colliders = new List<Collider2D>();
         player.GetAttachedColliders(colliders);
@@ -125,6 +164,7 @@ public class PlayerScript : MonoBehaviour
         //player.transform.DOScaleY(1.5f, 0.05f);
         yield return new WaitForSeconds(DashDuration);
         player.gravityScale = OriginalGravity;
+        playerAnimator.SetBool("isDash", false);
         IsDashing = false;
         player.linearVelocity = Vector2.zero;
    }
@@ -203,5 +243,12 @@ public class PlayerScript : MonoBehaviour
         {
             rootGameObject.SendMessage("Reset", options: SendMessageOptions.DontRequireReceiver);
         }
+    }
+
+    public IEnumerator Squish()
+    {
+        playerAnimator.SetBool("Squish", true);
+        yield return new WaitForSeconds(0.05f);
+        playerAnimator.SetBool("Squish", false);
     }
 }
