@@ -483,6 +483,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2604894571528541044, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
+      propertyPath: Player
+      value: 
+      objectReference: {fileID: 1468312866}
     - target: {fileID: 3519620802680526820, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 200
@@ -927,7 +931,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7805775467884688685, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
   m_PrefabInstance: {fileID: 1724029604}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1468312866}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93d9c87375391dd4aa2d2a27443a5354, type: 3}
@@ -998,6 +1002,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 89b02a8c05976044985b98e9a70692c4, type: 3}
+--- !u!1 &1468312866 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6820713751814603911, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
+  m_PrefabInstance: {fileID: 1724029604}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1724029604
 PrefabInstance:
   m_ObjectHideFlags: 0

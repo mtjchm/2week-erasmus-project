@@ -170,7 +170,7 @@ public class PlayerScript : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.otherCollider.Equals(WallCollision)) CanWallJump = false;
+        if (collision.collider.gameObject.name.Equals(WallCollision.gameObject.name)) CanWallJump = false;
     }
 
     public void Die()
