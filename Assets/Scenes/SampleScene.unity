@@ -489,11 +489,11 @@ PrefabInstance:
       objectReference: {fileID: 1468312866}
     - target: {fileID: 3519620802680526820, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 200
+      value: 110
       objectReference: {fileID: 0}
     - target: {fileID: 3519620802680526820, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -100
+      value: -30
       objectReference: {fileID: 0}
     - target: {fileID: 7749700945512311633, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
       propertyPath: m_text
