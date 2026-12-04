@@ -181,7 +181,14 @@ public class PlayerScript : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.collider.gameObject.name.Equals(WallCollision.gameObject.name)) CanWallJump = false;
+        try
+        {
+            if (collision.collider.gameObject.name.Equals(WallCollision.gameObject.name)) CanWallJump = false;
+        }
+        catch (Exception e)
+        {
+            CanWallJump = false;
+        }
     }
 
     public void Die()
@@ -192,7 +199,7 @@ public class PlayerScript : MonoBehaviour
         player.position = SpawnPosition;
         foreach (var rootGameObject in gameObject.scene.GetRootGameObjects())
         {
-            rootGameObject.SendMessage("Reset");
+            rootGameObject.SendMessage("Reset", options: SendMessageOptions.DontRequireReceiver);
         }
     }
 }
