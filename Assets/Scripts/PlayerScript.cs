@@ -17,6 +17,8 @@ public class PlayerScript : MonoBehaviour
     private GameObject LevelTimer;
     [SerializeField]
     private GameObject WinScreen;
+    [SerializeField] 
+    private GameManager GameManager;
 
     private Vector2 SpawnPosition;
     private float OriginalGravity;
@@ -147,16 +149,16 @@ public class PlayerScript : MonoBehaviour
         if (other.CompareTag("Win"))
         {
             LevelTimer.SendMessage("Pause", true);
+            GameManager.Win();
             won = true;
-            WinScreen.SetActive(true);              
+            WinScreen.SetActive(true);
         }
-        
-        if (other.CompareTag("Breakable"))
+        else if (other.CompareTag("Breakable"))
         {
             other.gameObject.SendMessageUpwards("Break");
+            GameManager.ObjBreak();
         }
-
-        if (other.CompareTag("kill"))
+        else if (other.CompareTag("kill"))
         {
             Debug.Log("Player detected! Respawning...");
             Die();

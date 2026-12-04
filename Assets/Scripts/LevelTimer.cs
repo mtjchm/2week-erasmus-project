@@ -9,7 +9,7 @@ public class LevelTimer : MonoBehaviour
     public TMP_Text TimerText;
     public GameObject Player;
 
-    private float TimeRemaining;
+    static public float TimeRemaining;
     private bool TimerFinished = false;
 
     private void Start()
@@ -24,8 +24,8 @@ public class LevelTimer : MonoBehaviour
     private void Update()
     {
         if (!Paused)
-        TimeRemaining -= Time.unscaledDeltaTime;
-        Debug.Log("Timer is updating:" + TimeRemaining);
+            TimeRemaining -= Time.unscaledDeltaTime;
+        //Debug.Log("Timer is updating:" + TimeRemaining);
         UpdateTimerDisplay();
         if (TimeRemaining <= 0f)
         {
@@ -50,8 +50,8 @@ public class LevelTimer : MonoBehaviour
     {
         if (TimerText == null) return;
         int Minutes = Mathf.FloorToInt(TimeRemaining / 60f);
-        int Seconds = Mathf.CeilToInt(TimeRemaining % 60f);
-        TimerText.text = string.Format("{0:00}:{1:00}", Minutes, Seconds);
+        float Seconds = TimeRemaining % 60f;
+        TimerText.text = string.Format("{0:00}:{1:00.00}", Minutes, Seconds);
     }
 
     public void Reset()
