@@ -45,4 +45,9 @@ public class LevelTimer : MonoBehaviour
         int Seconds = Mathf.FloorToInt(TimeRemaining % 60f);
         TimerText.text = string.Format("{0:00}:{1:00}", Minutes, Seconds);
     }
+
+    public void Reset()
+    {
+        TimeRemaining = LevelTime;
+    }
 }

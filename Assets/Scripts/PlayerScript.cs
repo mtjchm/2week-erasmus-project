@@ -178,6 +178,10 @@ public class PlayerScript : MonoBehaviour
         Rigidbody2D player = GetComponent<Rigidbody2D>();
         player.linearVelocity = Vector2.zero;
         player.gravityScale = OriginalGravity;
-        player.position = SpawnPosition;     
+        player.position = SpawnPosition;
+        foreach (var rootGameObject in gameObject.scene.GetRootGameObjects())
+        {
+            rootGameObject.SendMessage("Reset");
+        }
     }
 }
