@@ -7,16 +7,20 @@ using UnityEngine.InputSystem;
 public class PlayerScript : MonoBehaviour
 {
     [Header("Attack")]
-    [SerializeField] 
+    [SerializeField]
     private float AttackDuration = 1;
     [SerializeField]
     private float AttackDelay = 0;
-    [SerializeField] 
+    [SerializeField]
     private GameObject AttackHitbox;
-    
+    [SerializeField]
+    private GameObject LevelTimer;
+    [SerializeField]
+    private GameObject WinScreen;
+
     private Vector2 SpawnPosition;
     private float OriginalGravity;
-    
+
     private Rigidbody2D player;
     private Vector2 movementplayer = Vector2.zero;
     [Header("Movement")]
@@ -47,17 +51,18 @@ public class PlayerScript : MonoBehaviour
         OriginalGravity = player.gravityScale;
         CurrWallJumpStrength = WallJumpStrength;
     }
-    
-    
-  
+
+
+
     public void HandleMovement(InputAction.CallbackContext callbackContext)
     {
         movementplayer = callbackContext.ReadValue<Vector2>();
     }
+    bool won = false;
+
     void Update()
     {
-        //Debug.Log(movementplayer);
-        if (Mathf.Abs(player.linearVelocityX) <= MaxSpeed)
+        if (Mathf.Abs(player.linearVelocityX) <= MaxSpeed && !won)
         {
             if (movementplayer.x < -0.5f) player.AddForceX(-Acceleration * Time.deltaTime);
             if (movementplayer.x > 0.5f) player.AddForceX(Acceleration * Time.deltaTime);
@@ -67,7 +72,6 @@ public class PlayerScript : MonoBehaviour
         List<Collider2D> colliders = new List<Collider2D>();
         player.GetAttachedColliders(colliders);
         Collider2D col = colliders[1];
-        //Debug.Log(col.Overlap(colliders));
         Grounded = col.Overlap(colliders) > 0;
         if (Grounded && !IsDashing)
             CanDash = true;
@@ -75,8 +79,8 @@ public class PlayerScript : MonoBehaviour
     }
     public void HandleJump(InputAction.CallbackContext callbackContext)
     {
-        if (callbackContext.performed && Grounded && !IsDashing) player.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
-        else if (CanWallJump && !Grounded && callbackContext.performed && !IsDashing)
+        if (callbackContext.performed && Grounded && !IsDashing && !won) player.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
+        else if (CanWallJump && !Grounded && callbackContext.performed && !IsDashing && !won)
         {
             Debug.Log(string.Format("Player pos: {1} Collision center: {0}", WallCollision.gameObject.transform.position.x, player.position.x));
             player.AddForce( WallCollision.gameObject.transform.position.x > player.position.x ? (Vector2.left + Vector2.up * 1.5F) * CurrWallJumpStrength : ((Vector2.right + Vector2.up * 1.5F) * CurrWallJumpStrength), ForceMode2D.Impulse );
@@ -84,7 +88,7 @@ public class PlayerScript : MonoBehaviour
     }
     public void HandleDash(InputAction.CallbackContext callbackContext)
     {
-        if (callbackContext.started && CanDash && !IsDashing)
+        if (callbackContext.started && CanDash && !IsDashing && !won)
         {
             StartCoroutine(Dash());
         }
@@ -140,6 +144,13 @@ public class PlayerScript : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.CompareTag("Win"))
+        {
+            LevelTimer.SendMessage("Pause", true);
+            won = true;
+            WinScreen.SetActive(true);              
+        }
+        
         if (other.CompareTag("Breakable"))
         {
             other.gameObject.SendMessageUpwards("Break");

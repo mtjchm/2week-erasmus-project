@@ -19,10 +19,11 @@ public class LevelTimer : MonoBehaviour
         UpdateTimerDisplay();
     }
 
-    
+
 
     private void Update()
     {
+        if (!Paused)
         TimeRemaining -= Time.unscaledDeltaTime;
         Debug.Log("Timer is updating:" + TimeRemaining);
         UpdateTimerDisplay();
@@ -32,17 +33,24 @@ public class LevelTimer : MonoBehaviour
             TimerFinished = true;
             TimeRemaining = LevelTime;
 
-            
+
             Player.SendMessage("Die");
             return;
+
         }
-        
+
+    }
+
+    private bool Paused = false;
+    public void Pause(bool p)
+    {
+        Paused = p; 
     }
     void UpdateTimerDisplay()
     {
         if (TimerText == null) return;
         int Minutes = Mathf.FloorToInt(TimeRemaining / 60f);
-        int Seconds = Mathf.FloorToInt(TimeRemaining % 60f);
+        int Seconds = Mathf.CeilToInt(TimeRemaining % 60f);
         TimerText.text = string.Format("{0:00}:{1:00}", Minutes, Seconds);
     }
 

@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Attack
   - kill
+  - Breakable
+  - Win
   layers:
   - Default
   - TransparentFX
