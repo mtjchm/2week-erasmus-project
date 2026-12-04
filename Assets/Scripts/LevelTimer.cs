@@ -1,42 +1,48 @@
 using UnityEngine;
 using TMPro;
+using System;
 public class LevelTimer : MonoBehaviour
 {
     [Header("Time Settings")]
     public float LevelTime = 60f;
     [Header("References")]
     public TMP_Text TimerText;
-    public Movement PlayerMovement;
+    public GameObject Player;
 
     private float TimeRemaining;
     private bool TimerFinished = false;
 
-    void Start()
+    private void Start()
     {
         TimeRemaining = LevelTime;
+        Debug.Log("Time Started " + TimeRemaining);
+        UpdateTimerDisplay();
     }
-    void Update()
+
+    
+
+    private void Update()
     {
-        if (TimerFinished) return;
-        TimeRemaining -= Time.deltaTime;
+        TimeRemaining -= Time.unscaledDeltaTime;
+        Debug.Log("Timer is updating:" + TimeRemaining);
+        UpdateTimerDisplay();
         if (TimeRemaining <= 0f)
         {
             TimeRemaining = 0f;
             TimerFinished = true;
+            TimeRemaining = LevelTime;
 
-            UpdateTimerDisplay();
-
-            PlayerMovement.Die();
-                return;
+            
+            Player.SendMessage("Die");
+            return;
         }
-        UpdateTimerDisplay();
         
-        void UpdateTimerDisplay()
-        {
-
-            int Minutes = Mathf.FloorToInt(TimeRemaining / 60f);     
-            int Seconds = Mathf.FloorToInt(TimeRemaining % 60f);
-            TimerText.text = string.Format("{0:00}:{1:00}",Minutes,Seconds);
-        }
+    }
+    void UpdateTimerDisplay()
+    {
+        if (TimerText == null) return;
+        int Minutes = Mathf.FloorToInt(TimeRemaining / 60f);
+        int Seconds = Mathf.FloorToInt(TimeRemaining % 60f);
+        TimerText.text = string.Format("{0:00}:{1:00}", Minutes, Seconds);
     }
 }
