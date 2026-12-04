@@ -164,7 +164,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -189,7 +189,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 2
   m_AngularDamping: 0.05
   m_GravityScale: 3
   m_Material: {fileID: 0}
@@ -310,12 +310,15 @@ MonoBehaviour:
   AttackDuration: 1
   AttackDelay: 0
   AttackHitbox: {fileID: 7932855138794836040}
+  LevelTimer: {fileID: 0}
+  WinScreen: {fileID: 0}
+  GameManager: {fileID: 0}
   Acceleration: 2500
   MaxSpeed: 7
   JumpForce: 25
   DashSpeed: 50
   DashDuration: 0.15
-  WallJumpStrength: 10
+  WallJumpStrength: 12
 --- !u!1 &7932855138794836040
 GameObject:
   m_ObjectHideFlags: 0
