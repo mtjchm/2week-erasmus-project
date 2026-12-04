@@ -12,10 +12,13 @@ public class Movement : MonoBehaviour
 {
     [SerializeField]
     private Rigidbody2D player;
+    public Animator animator;
+    public SpriteRenderer target;
     private Vector2 movementplayer = Vector2.zero;
     public float Acceleration = 2500;
     public float MaxSpeed = 7;
     public float JumpForce = 25;
+
 
     public bool Grounded
     {
@@ -43,11 +46,22 @@ public class Movement : MonoBehaviour
         Debug.Log(movementplayer);
         if (Mathf.Abs(player.linearVelocityX) <= MaxSpeed)
         {
-            if (movementplayer.x < -0.5f) player.AddForceX(-Acceleration * Time.deltaTime);
-            if (movementplayer.x > 0.5f) player.AddForceX(Acceleration * Time.deltaTime);
+            if (movementplayer.x < -0.5f)
+            {
+                target.flipX = false;
+                player.AddForceX(-Acceleration * Time.deltaTime);
+            }
+            if (movementplayer.x > 0.5f)
+            {
+                target.flipX = true;
+                player.AddForceX(Acceleration * Time.deltaTime);
+            }
             if (movementplayer.x < -0.5f) FacingDirection = -1;
             if (movementplayer.x > 0.5f) FacingDirection = 1;
         }
+
+        animator.SetFloat("Speed", Mathf.Abs(player.linearVelocityX));
+
         List<Collider2D> colliders = new List<Collider2D>();
         player.GetAttachedColliders(colliders);
         Collider2D col = colliders[1];
@@ -71,7 +85,8 @@ public class Movement : MonoBehaviour
         {
         IsDashing = true;
         CanDash = false;
-
+        animator.SetBool("isDash", true);
+        
         List<Collider2D> colliders = new List<Collider2D>();
         player.GetAttachedColliders(colliders);
         Collider2D col = colliders[1];
@@ -98,6 +113,7 @@ public class Movement : MonoBehaviour
         yield return new WaitForSeconds(DashDuration);
         player.gravityScale = OriginalGravity;
         IsDashing = false;
+        animator.SetBool("isDash", false);
         player.linearVelocity = OriginalVelocity;
    }
 
