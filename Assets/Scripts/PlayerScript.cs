@@ -121,7 +121,7 @@ public class PlayerScript : MonoBehaviour
         else if (CanWallJump && !Grounded && callbackContext.performed && !IsDashing && !won)
         {
             Debug.Log(string.Format("Player pos: {1} Collision center: {0}", WallCollision.gameObject.transform.position.x, player.position.x));
-            player.AddForce( WallCollision.gameObject.transform.position.x > player.position.x ? (Vector2.left + Vector2.up * 1.5F) * CurrWallJumpStrength : ((Vector2.right + Vector2.up * 1.5F) * CurrWallJumpStrength), ForceMode2D.Impulse );
+            player.AddForce( WallCollision.gameObject.transform.position.x > player.position.x ? (Vector2.left * 1.1F + Vector2.up * 1.5F) * CurrWallJumpStrength : ((Vector2.right * 1.1F + Vector2.up * 1.5F) * CurrWallJumpStrength), ForceMode2D.Impulse );
         }
     }
     public void HandleDash(InputAction.CallbackContext callbackContext)
