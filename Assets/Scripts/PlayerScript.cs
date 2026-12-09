@@ -50,7 +50,7 @@ public class PlayerScript : MonoBehaviour
     private Collider2D WallCollision = null;
 
     private float CurrWallJumpStrength;
-    private bool CanWallJump = false;
+    public bool CanWallJump = false;
 
     private ContactPoint2D[] contacts = new ContactPoint2D[8];
 
@@ -210,10 +210,15 @@ public class PlayerScript : MonoBehaviour
 
         CanWallJump = true;
         Debug.Log(other.collider.gameObject.transform.position.x);
+        playerAnimator.SetBool("wallJump", true);
         if (WallCollision != null && other.collider.gameObject.name.Equals(WallCollision.gameObject.name)) 
+        {
+            playerAnimator.SetBool("wallJump", false);
             CurrWallJumpStrength *= 0.9F;
+        }
         else
         {
+            playerAnimator.SetBool("wallJump", true);
             WallCollision = other.collider;
             CurrWallJumpStrength = WallJumpStrength;
         }
@@ -223,10 +228,15 @@ public class PlayerScript : MonoBehaviour
     {
         try
         {
-            if (collision.collider.gameObject.name.Equals(WallCollision.gameObject.name)) CanWallJump = false;
+            if (collision.collider.gameObject.name.Equals(WallCollision.gameObject.name))
+            {
+                playerAnimator.SetBool("wallJump", false);
+                CanWallJump = false;
+            }
         }
         catch (Exception e)
         {
+            playerAnimator.SetBool("wallJump", false);
             CanWallJump = false;
         }
     }
@@ -246,7 +256,7 @@ public class PlayerScript : MonoBehaviour
     public IEnumerator Squish()
     {
         playerAnimator.SetBool("Squish", true);
-        yield return new WaitForSeconds(0.05f);
+        yield return new WaitForSeconds(0.01f);
         playerAnimator.SetBool("Squish", false);
     }
 }
