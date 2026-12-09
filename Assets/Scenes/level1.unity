@@ -437,6 +437,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7827054395411875065, guid: 92faf576a8f27eb4dbe0ca48a0a87fcf, type: 3}
+      propertyPath: m_Size.x
+      value: 4.2043533
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827054395411875065, guid: 92faf576a8f27eb4dbe0ca48a0a87fcf, type: 3}
+      propertyPath: m_Size.y
+      value: 4.827381
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827054395411875065, guid: 92faf576a8f27eb4dbe0ca48a0a87fcf, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.0021766424
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827054395411875065, guid: 92faf576a8f27eb4dbe0ca48a0a87fcf, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.22126198
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -559,6 +575,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586a88648cd954c45a40bd9ab305553b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  nextLevel: 
 --- !u!4 &1775273655
 Transform:
   m_ObjectHideFlags: 0
@@ -856,7 +873,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.004161358, y: -0.33705103}
+  m_Offset: {x: -0.024609447, y: -0.3370509}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -866,7 +883,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 7.7483225, y: 5.2658987}
+  m_Size: {x: 7.6907806, y: 5.2658987}
   m_EdgeRadius: 0
 --- !u!1 &1995160370
 GameObject:
