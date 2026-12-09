@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public static int score = 0;
     public static int winBonus = 0;
+    public string nextLevel;
     public static int Score
     {
         get => score +  winBonus;
@@ -29,5 +31,15 @@ public class GameManager : MonoBehaviour
     public void Win()
     {
         winBonus += (int) (LevelTimer.TimeRemaining * 100);
+    }
+
+    public void NextLevel()
+    {
+        SceneManager.LoadScene(nextLevel);
+    }
+
+    public void RestartLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
