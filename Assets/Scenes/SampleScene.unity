@@ -1590,6 +1590,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6620922729518091963, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
+      propertyPath: m_Size.x
+      value: 1.5605958
+      objectReference: {fileID: 0}
+    - target: {fileID: 6620922729518091963, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.15825808
+      objectReference: {fileID: 0}
     - target: {fileID: 6820713751814603911, guid: 1f6ec23e5d0b2255aadd2a1040098059, type: 3}
       propertyPath: m_Name
       value: Player
