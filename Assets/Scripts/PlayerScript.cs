@@ -72,8 +72,6 @@ public class PlayerScript : MonoBehaviour
         CurrWallJumpStrength = WallJumpStrength;
     }
 
-
-
     public void HandleMovement(InputAction.CallbackContext callbackContext)
     {
         movementplayer = callbackContext.ReadValue<Vector2>();
@@ -136,8 +134,8 @@ public class PlayerScript : MonoBehaviour
     private IEnumerator Dash()
         {
         IsDashing = true;
-        CanDash = false;
         playerAnimator.SetBool("isDash", true);
+        CanDash = false;      
 
         List<Collider2D> colliders = new List<Collider2D>();
         player.GetAttachedColliders(colliders);
@@ -164,8 +162,8 @@ public class PlayerScript : MonoBehaviour
         //player.transform.DOScaleY(1.5f, 0.05f);
         yield return new WaitForSeconds(DashDuration);
         player.gravityScale = OriginalGravity;
-        playerAnimator.SetBool("isDash", false);
         IsDashing = false;
+        playerAnimator.SetBool("isDash", false);
         player.linearVelocity = Vector2.zero;
    }
 
