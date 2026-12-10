@@ -109,8 +109,8 @@ public class PlayerScript : MonoBehaviour
         if (vy < -0.1f) falling = true;
         if (falling && Grounded && !IsDashing && Mathf.Abs(vy) < 0.1f)
         {
-            falling = false;
             StartCoroutine(Squish()); 
+            falling = false;
         }
         playerAnimator.SetFloat("isJump", vy);
     }
@@ -256,7 +256,7 @@ public class PlayerScript : MonoBehaviour
     public IEnumerator Squish()
     {
         playerAnimator.SetBool("Squish", true);
-        yield return new WaitForSeconds(0.01f);
+        yield return new WaitForSeconds(0.0f);
         playerAnimator.SetBool("Squish", false);
     }
 }
