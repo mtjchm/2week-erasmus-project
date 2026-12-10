@@ -9,11 +9,23 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 505334939473197938, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
+      propertyPath: m_Size.x
+      value: 2.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 505334939473197938, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
+      propertyPath: m_Size.y
+      value: 2.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 505334939473197938, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -6665296009102364140, guid: a4444d3a7497a12239db788b4094049c, type: 3}
     - target: {fileID: 505334939473197938, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
       propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 505334939473197938, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
+      propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1184513542314341314, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
@@ -100,8 +112,38 @@ PrefabInstance:
       propertyPath: BrokenSprite
       value: 
       objectReference: {fileID: -1193714871733494371, guid: 272b7b8c26a369936a77c7cb4810fb77, type: 3}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5695167982458049296, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1184513542314341314, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 738561847115789563}
   m_SourcePrefab: {fileID: 100100000, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
+--- !u!1 &4282985374752631614 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6305933805249211782, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
+  m_PrefabInstance: {fileID: 7850642640798435000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8972060140301350266 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1184513542314341314, guid: 5b3cb5feabb9da20fa7216c31895b031, type: 3}
+  m_PrefabInstance: {fileID: 7850642640798435000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &738561847115789563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8972060140301350266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 861a50c96c984d1e8f61f8c4f6b96ee7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.DestroyScript
+  BreakHitbox: {fileID: 4282985374752631614}
+  BrokenSprite: {fileID: 21300000, guid: 272b7b8c26a369936a77c7cb4810fb77, type: 3}
+  TransformChange: {x: 0, y: 0}
+  speed: 0.3
