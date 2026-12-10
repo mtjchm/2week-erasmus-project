@@ -213,12 +213,12 @@ public class PlayerScript : MonoBehaviour
         playerAnimator.SetBool("wallJump", true);
         if (WallCollision != null && other.collider.gameObject.name.Equals(WallCollision.gameObject.name)) 
         {
-            playerAnimator.SetBool("wallJump", false);
+            playerAnimator.SetBool("wallJump", true);
             CurrWallJumpStrength *= 0.9F;
         }
         else
         {
-            playerAnimator.SetBool("wallJump", true);
+            playerAnimator.SetBool("wallJump", false);
             WallCollision = other.collider;
             CurrWallJumpStrength = WallJumpStrength;
         }
