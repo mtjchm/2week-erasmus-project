@@ -31,6 +31,7 @@ namespace DefaultNamespace
         
         public void Break()
         {
+            GameManager.ObjBreak();
             BreakHitbox.SetActive(false);
             transform.position +=  (Vector3)TransformChange;
             sr.sprite = BrokenSprite;

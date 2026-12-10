@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
         
     }
 
-    public void ObjBreak()
+    public static void ObjBreak()
     {
         score += 1000;
     }

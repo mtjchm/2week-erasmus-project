@@ -32,6 +32,7 @@ public class BreakScript : MonoBehaviour
 
     public void Break()
     {
+        GameManager.ObjBreak();
         BreakHitbox.SetActive(false);
         GetComponent<SpriteRenderer>().sprite = BrokenSprite;
         transform.position +=  (Vector3)TransformChange;
