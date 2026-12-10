@@ -193,11 +193,13 @@ public class PlayerScript : MonoBehaviour
             won = true;
             WinScreen.SetActive(true);
         }
+        /*
         else if (other.CompareTag("Breakable"))
         {
             other.gameObject.SendMessageUpwards("Break");
             GameManager.ObjBreak();
         }
+        */
         else if (other.CompareTag("kill"))
         {
             Debug.Log("Player detected! Respawning...");
