@@ -22,6 +22,14 @@ public class BreakScript : MonoBehaviour
         
     }
 
+    public void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Attack"))
+        {
+            Break();
+        }
+    }
+
     public void Break()
     {
         BreakHitbox.SetActive(false);
