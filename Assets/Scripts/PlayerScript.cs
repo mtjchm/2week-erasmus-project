@@ -20,8 +20,6 @@ public class PlayerScript : MonoBehaviour
     [SerializeField]
     private GameObject AttackHitbox;
     [SerializeField]
-    private GameObject LevelTimer;
-    [SerializeField]
     private GameObject WinScreen;
     [SerializeField] 
     private GameManager GameManager;
@@ -190,7 +188,7 @@ public class PlayerScript : MonoBehaviour
         {
             try
             {
-                LevelTimer.SendMessage("Pause", true);
+                LevelTimer.Pause(true);
                 GameManager.Win();
                 won = true;
                 WinScreen.SetActive(true);

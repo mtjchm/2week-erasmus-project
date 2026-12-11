@@ -1,6 +1,5 @@
-using UnityEngine;
 using TMPro;
-using System;
+using UnityEngine;
 public class LevelTimer : MonoBehaviour
 {
     [Header("Time Settings")]
@@ -17,6 +16,7 @@ public class LevelTimer : MonoBehaviour
         TimeRemaining = LevelTime;
         Debug.Log("Time Started " + TimeRemaining);
         UpdateTimerDisplay();
+        Paused = false;
     }
 
 
@@ -57,5 +57,7 @@ public class LevelTimer : MonoBehaviour
     public void Reset()
     {
         TimeRemaining = LevelTime;
+        Paused = false;
+        Debug.Log(Paused);
     }
 }

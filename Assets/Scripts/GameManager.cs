@@ -41,6 +41,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartLevel()
     {
+        //LevelTimer.Pause(false);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
