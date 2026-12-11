@@ -1187,7 +1187,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1727285434794832246, guid: e86a788410b7f7544ae92f3d547382b5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.911396
       value: 1.911396
       objectReference: {fileID: 0}
     - target: {fileID: 1727285434794832246, guid: e86a788410b7f7544ae92f3d547382b5, type: 3}
@@ -1257,7 +1256,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 365822556}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -2898,7 +2897,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 365822556}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3497,7 +3496,7 @@ SceneRoots:
   - {fileID: 866412798}
   - {fileID: 3823307296123993622}
   - {fileID: 1474953130}
-  - {fileID: 365822556}
-  - {fileID: 1474953130}
   - {fileID: 884503806}
   - {fileID: 2129624007}
+  - {fileID: 1010728653}
+  - {fileID: 2097788418}
