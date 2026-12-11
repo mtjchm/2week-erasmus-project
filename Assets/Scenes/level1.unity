@@ -1187,11 +1187,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1727285434794832246, guid: e86a788410b7f7544ae92f3d547382b5, type: 3}
       propertyPath: m_LocalPosition.y
-<<<<<<< Updated upstream
       value: 3.911396
-=======
       value: 1.911396
->>>>>>> Stashed changes
       objectReference: {fileID: 0}
     - target: {fileID: 1727285434794832246, guid: e86a788410b7f7544ae92f3d547382b5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1230,8 +1227,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e86a788410b7f7544ae92f3d547382b5, type: 3}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &1010728652
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,7 +1366,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1010728652}
   m_CullTransparentMesh: 1
->>>>>>> Stashed changes
 --- !u!1001 &1024929469
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1803,8 +1797,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d015a291f2e56c9c28bcdf1592b237a1, type: 3}
-<<<<<<< Updated upstream
-=======
 --- !u!1001 &1345919943
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1878,7 +1870,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c7ead22c6e4482a1c8b1a6610f525cbb, type: 3}
->>>>>>> Stashed changes
 --- !u!1 &1369958804
 GameObject:
   m_ObjectHideFlags: 0
@@ -2128,14 +2119,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2700586627759486736, guid: b4e4cc2d277733d0b82f02b965a80644, type: 3}
   m_PrefabInstance: {fileID: 1535472633}
-<<<<<<< Updated upstream
-=======
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1539343407 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3191818772358361533, guid: c7ead22c6e4482a1c8b1a6610f525cbb, type: 3}
   m_PrefabInstance: {fileID: 1345919943}
->>>>>>> Stashed changes
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1594236282 stripped
 Transform:
@@ -2879,8 +2867,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1727285434794832246, guid: e86a788410b7f7544ae92f3d547382b5, type: 3}
   m_PrefabInstance: {fileID: 995279962}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &2097788417
 GameObject:
   m_ObjectHideFlags: 0
@@ -3013,7 +2999,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2097788417}
   m_CullTransparentMesh: 1
->>>>>>> Stashed changes
 --- !u!4 &2106197088 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2172678309816953766, guid: 92faf576a8f27eb4dbe0ca48a0a87fcf, type: 3}
@@ -3510,12 +3495,9 @@ SceneRoots:
   - {fileID: 1340601292}
   - {fileID: 1219830174}
   - {fileID: 866412798}
-<<<<<<< Updated upstream
   - {fileID: 3823307296123993622}
   - {fileID: 1474953130}
-=======
   - {fileID: 365822556}
   - {fileID: 1474953130}
   - {fileID: 884503806}
   - {fileID: 2129624007}
->>>>>>> Stashed changes
