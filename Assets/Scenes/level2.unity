@@ -3601,7 +3601,7 @@ PrefabInstance:
       objectReference: {fileID: 501864057}
     - target: {fileID: 2604894571528541044, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
       propertyPath: LevelTime
-      value: 70
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 3488661360890595208, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
       propertyPath: m_RenderMode
