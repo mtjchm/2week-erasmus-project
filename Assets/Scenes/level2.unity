@@ -2098,13 +2098,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1772692537483705381, guid: c4de9442164653bbbb77038904b4a330, type: 3}
+      propertyPath: m_Size.x
+      value: 4.0585995
+      objectReference: {fileID: 0}
+    - target: {fileID: 1772692537483705381, guid: c4de9442164653bbbb77038904b4a330, type: 3}
+      propertyPath: m_Offset.x
+      value: 2.990695
+      objectReference: {fileID: 0}
     - target: {fileID: 4785232558401190282, guid: c4de9442164653bbbb77038904b4a330, type: 3}
       propertyPath: m_Name
       value: Building7 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4913395262383984454, guid: c4de9442164653bbbb77038904b4a330, type: 3}
+      propertyPath: m_Size.x
+      value: 4.0093
+      objectReference: {fileID: 0}
+    - target: {fileID: 4913395262383984454, guid: c4de9442164653bbbb77038904b4a330, type: 3}
+      propertyPath: m_Offset.x
+      value: -3.015339
+      objectReference: {fileID: 0}
     - target: {fileID: 6336354039165164979, guid: c4de9442164653bbbb77038904b4a330, type: 3}
       propertyPath: m_SortingOrder
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6640123914316823453, guid: c4de9442164653bbbb77038904b4a330, type: 3}
+      propertyPath: m_Size.y
+      value: 9.136119
+      objectReference: {fileID: 0}
+    - target: {fileID: 6640123914316823453, guid: c4de9442164653bbbb77038904b4a330, type: 3}
+      propertyPath: m_Offset.y
+      value: -1.3004403
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3577,7 +3601,7 @@ PrefabInstance:
       objectReference: {fileID: 501864057}
     - target: {fileID: 2604894571528541044, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
       propertyPath: LevelTime
-      value: 90
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 3488661360890595208, guid: 6950193859d41e64b8a532c726abd1e9, type: 3}
       propertyPath: m_RenderMode
@@ -3938,5 +3962,4 @@ SceneRoots:
   - {fileID: 696172643}
   - {fileID: 1904196510}
   - {fileID: 1762883414}
-  - {fileID: 1585182195}
   - {fileID: 556016444}
