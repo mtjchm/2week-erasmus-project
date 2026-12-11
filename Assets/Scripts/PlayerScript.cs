@@ -188,10 +188,17 @@ public class PlayerScript : MonoBehaviour
     {
         if (other.CompareTag("Win"))
         {
-            LevelTimer.SendMessage("Pause", true);
-            GameManager.Win();
-            won = true;
-            WinScreen.SetActive(true);
+            try
+            {
+                LevelTimer.SendMessage("Pause", true);
+                GameManager.Win();
+                won = true;
+                WinScreen.SetActive(true);
+            }
+            catch (Exception e)
+            {
+                GameManager.NextLevel();
+            }
         }
         /*
         else if (other.CompareTag("Breakable"))
