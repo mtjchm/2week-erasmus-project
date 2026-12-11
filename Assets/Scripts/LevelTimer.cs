@@ -41,8 +41,8 @@ public class LevelTimer : MonoBehaviour
 
     }
 
-    private bool Paused = false;
-    public void Pause(bool p)
+    private static bool Paused = false;
+    public static void Pause(bool p)
     {
         Paused = p; 
     }

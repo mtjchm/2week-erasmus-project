@@ -31,6 +31,7 @@ public class GameManager : MonoBehaviour
     public void Win()
     {
         winBonus += (int) (LevelTimer.TimeRemaining * 100);
+        LevelTimer.Pause(true);
     }
 
     public void NextLevel()
