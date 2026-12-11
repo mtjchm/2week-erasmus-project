@@ -176,8 +176,8 @@ public class PlayerScript : MonoBehaviour
     }
     private IEnumerator attack()
     {
-        yield return new WaitForSeconds(AttackDelay);
         playerAnimator.SetBool("Atk", true);
+        yield return new WaitForSeconds(AttackDelay);
         AttackHitbox.SetActive(true);
         yield return new WaitForSeconds(AttackDuration);
         playerAnimator.SetBool("Atk", false);

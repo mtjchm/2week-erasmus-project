@@ -40,9 +40,11 @@ public class BreakScript : MonoBehaviour
 
     public void Reset()
     {
-        GetComponent<SpriteRenderer>().sprite = FixedSprite;
-        BreakHitbox.SetActive(true);
-        transform.position -=  (Vector3)TransformChange;
-
+        if (!BreakHitbox.active)
+        {
+            GetComponent<SpriteRenderer>().sprite = FixedSprite;
+            BreakHitbox.SetActive(true);
+            transform.position -=  (Vector3)TransformChange;
+        }
     }
 }
